@@ -10,7 +10,7 @@ library(mathml)
 library(htmltools)
 library(mistakes)
 
-hook(s_d, subscript(s, D))
+hook(s_X, subscript(s, X))
 hook(n, N)
 hook(xbar, mean(X))
 hook(quant90, subscript(t, "0.95"))
@@ -25,7 +25,7 @@ task <- "confint6"
 plfile <- file.path("rexams", sprintf("%s.pl", task))
 rolog::consult(system.file(plfile, package="mistakes"))
 
-source("utility.R")
+source(system.file("rexams", "utility.R", package = "mistakes"), local = TRUE)
 
 ## DATA GENERATION
 repeat
@@ -33,12 +33,12 @@ repeat
   n <- as.integer(round(runif(1, min=25, max=35)))
   mu0 <- round(runif(1, 8, 14)) 
   xbar <- mu0 - round(runif(1, 0.5, 3),1) 
-  s_d <- round(runif(1, 2.5, 4),1)
+  s_X <- round(runif(1, 2.5, 4),1)
 
   quant90 <- qt(0.95, n - 1)
   quant95 <- qt(0.975, n - 1)
 
-  Q <- quote(search(confint6, confint6(n, xbar, mu0, s_d, quant90, quant95), .S, .R, .P, .E))
+  Q <- quote(search(confint6, confint6(n, xbar, mu0, s_X, quant90, quant95), .S, .R, .P, .E))
   S <- findall(Q, options=list(preproc=as.rolog), env=environment())
 
   if(problems(S))
@@ -58,7 +58,7 @@ A sample of $N=`r n`$ graduate students took part in a program
 designed to reduce their performance anxiety before an oral presentation. 
 The researchers expected the mean anxiety score after the program to be lower 
 than the reference value of $\mu_0=`r mu0`$ points. At the end of the program, the students completed an anxiety questionnaire. 
-Their mean score was $\overline{X}=`r xbar`$ points, and their sample standard deviation was $s_D=`r s_d`$ points. 
+Their mean score was $\overline{X}=`r xbar`$ points, and their sample standard deviation was $s_X=`r s_X`$ points. 
 
 Assuming that anxiety scores are approximately normally distributed, 
 calculate the two-sided $90\%$ confidence interval. 

@@ -22,7 +22,7 @@ task <- "confint4"
 plfile <- file.path("rexams", sprintf("%s.pl", task))
 rolog::consult(system.file(plfile, package="mistakes"))
 
-source("utility.R")
+source(system.file("rexams", "utility.R", package = "mistakes"), local = TRUE)
 
 ## DATA GENERATION
 repeat
