@@ -12,7 +12,7 @@ expert(X, Y, stderror, []) :-
     X = confint6(N, Xbar, Mu0, Sd, Q90, Q95),
     Y = stderror(N, Xbar, Mu0, Sd / sqrt(N), Q90, Q95).
 
-expert(X, Y, quant, []) :-
+expert(X, Y, quantile, []) :-
     X = stderror(_N, Xbar, Mu0, StandardError, Q90, _Q95),
     Y = quant(Xbar, Mu0, StandardError, Q90).
 
@@ -53,7 +53,7 @@ buggy(X, Y, reference, []) :-
 praise(en, stderror, "You correctly calculated the estimated standard error of the mean 
     by dividing the sample standard deviation by ~m."-[sqrt(n)]).
 
-praise(en, quant, "You used the correct quantile of the $t$-distribution.").
+praise(en, quantile, "You used the correct quantile of the $t$-distribution.").
 
 praise(en, ci, "You correctly used the sample mean to center the confidence interval.").
 
@@ -70,7 +70,7 @@ blame(en, reference, "Careful, you centered the confidence interval around the r
 praise(de, stderror, "Du hast den Standardfehler des Mittelwertes korrekt bestimmt, 
     indem du die Standardabweichung durch ~m geteilt hast."-[sqrt(n)]).
 
-praise(de, quant, "Du hast das korrekte Quantil der $t$-Verteilung eingesetzt.").
+praise(de, quantile, "Du hast das korrekte Quantil der $t$-Verteilung eingesetzt.").
 
 praise(de, ci, "Du hast korrekt den Stichprobenmittelwert zur Zentrierung des Konfidenzintervalls verwendet.").
 
